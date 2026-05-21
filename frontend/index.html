@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Confidential Dark Pool</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel header-panel">
+        <div>
+          <p class="eyebrow">FHEVM demo</p>
+          <h1>Confidential Dark Pool</h1>
+          <p class="subtitle">Submit encrypted swap orders where amount and direction stay private until settlement.</p>
+        </div>
+        <button id="connectWallet" type="button">Connect Wallet</button>
+      </section>
+
+      <section class="grid">
+        <article class="panel">
+          <div class="section-heading">
+            <h2>Deployment</h2>
+            <span id="networkBadge" class="badge">Not connected</span>
+          </div>
+          <dl class="details">
+            <div><dt>Pool</dt><dd id="poolAddress">Loading...</dd></div>
+            <div><dt>Token A</dt><dd id="tokenAAddress">Loading...</dd></div>
+            <div><dt>Token B</dt><dd id="tokenBAddress">Loading...</dd></div>
+            <div><dt>Wallet</dt><dd id="walletAddress">Not connected</dd></div>
+          </dl>
+        </article>
+
+        <article class="panel">
+          <div class="section-heading">
+            <h2>Balances</h2>
+            <button id="refreshBalances" type="button" class="secondary">Refresh</button>
+          </div>
+          <div class="balance-grid">
+            <div><span>Token A wallet</span><strong id="walletTokenA">-</strong></div>
+            <div><span>Token B wallet</span><strong id="walletTokenB">-</strong></div>
+            <div><span>Token A deposited</span><strong id="depositTokenA">-</strong></div>
+            <div><span>Token B deposited</span><strong id="depositTokenB">-</strong></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="grid">
+        <article class="panel">
+          <h2>Deposit Plain ERC-20 Collateral</h2>
+          <form id="depositForm" class="form">
+            <label>
+              Token
+              <select id="depositToken">
+                <option value="A">Token A</option>
+                <option value="B">Token B</option>
+              </select>
+            </label>
+            <label>
+              Amount
+              <input id="depositAmount" type="number" min="0" step="0.0001" value="1000" />
+            </label>
+            <button type="submit">Approve and Deposit</button>
+          </form>
+        </article>
+
+        <article class="panel">
+          <h2>Submit Encrypted Order</h2>
+          <form id="orderForm" class="form">
+            <label>
+              Pair
+              <select id="orderPair">
+                <option value="A_TO_B">Sell Token A for Token B</option>
+                <option value="B_TO_A">Sell Token B for Token A</option>
+              </select>
+            </label>
+            <label>
+              Private Amount
+              <input id="orderAmount" type="number" min="0" step="1" value="1000" />
+            </label>
+            <label>
+              Private Direction
+              <select id="orderDirection">
+                <option value="0">Sell</option>
+                <option value="1">Buy</option>
+              </select>
+            </label>
+            <button type="submit">Encrypt and Submit</button>
+          </form>
+        </article>
+      </section>
+
+      <section class="grid">
+        <article class="panel">
+          <h2>Read Private Order</h2>
+          <form id="decryptForm" class="form compact-form">
+            <label>
+              Order ID
+              <input id="decryptOrderId" type="number" min="1" step="1" />
+            </label>
+            <button type="submit">User Decrypt Amount</button>
+          </form>
+          <p id="decryptResult" class="result">Only the order owner can decrypt the encrypted amount.</p>
+        </article>
+
+        <article class="panel">
+          <h2>Public Settlement</h2>
+          <form id="publicDecryptForm" class="form compact-form">
+            <label>
+              Order ID
+              <input id="publicOrderId" type="number" min="1" step="1" />
+            </label>
+            <button type="submit">Public Decrypt Fill</button>
+          </form>
+          <p id="publicDecryptResult" class="result">Fill amounts become readable after matching.</p>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <h2>Activity</h2>
+          <button id="clearLog" type="button" class="secondary">Clear</button>
+        </div>
+        <ol id="activityLog" class="log"></ol>
+      </section>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
